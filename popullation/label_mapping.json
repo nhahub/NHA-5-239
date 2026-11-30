@@ -1,0 +1,19 @@
+{
+  "label_to_idx": {
+    "Good": 0,
+    "Moderate": 1,
+    "Poor": 2,
+    "Satisfactory": 3,
+    "Severe": 4,
+    "Very Poor": 5
+  },
+  "idx_to_label": {
+    "0": "Good",
+    "1": "Moderate",
+    "2": "Poor",
+    "3": "Satisfactory",
+    "4": "Severe",
+    "5": "Very Poor"
+  },
+  "num_classes": 6
+}
