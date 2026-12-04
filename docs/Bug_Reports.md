@@ -1,6 +1,6 @@
 # Defect and resolution log
 
-Owner: Mahdy Diab. Observed integration/delivery defects.
+Owner: Mahdy Adel. Observed integration/delivery defects.
 
 | ID | Reproduction / impact | Resolution | Evidence |
 |---|---|---|---|

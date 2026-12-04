@@ -1,6 +1,6 @@
 # System analysis and design
 
-Owner: Mahdy Diab. Current implementation baseline: app.py and road_risk.py. Mermaid files are editable diagram sources. SVG files are rendered portable views.
+Owner: Mahdy Adel. Current implementation baseline: app.py and road_risk.py. Mermaid files are editable diagram sources. SVG files are rendered portable views.
 
 There is no relational database or HTTP inference API. The data model represents CSV/artifact/session structures; SQL ERD, keys and normalization are not applicable. Logical dictionaries/modules are not presented as implemented Python classes.
 

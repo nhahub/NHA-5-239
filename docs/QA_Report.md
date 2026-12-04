@@ -1,6 +1,6 @@
 # QA execution report
 
-Owner: Mahdy Diab. Local verification is separate from human acceptance.
+Owner: Mahdy Adel. Local verification is separate from human acceptance.
 
 ## Automated checks
 

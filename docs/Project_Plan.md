@@ -1,6 +1,6 @@
 # Project plan and resource allocation
 
-Owner: Mahdy Diab. Reconstructed planning baseline, not proof of historical completion dates. Source: Grad-tutriol/Project DocumentationWith Info-Graph.pdf, page 1.
+Owner: Mahdy Adel. Reconstructed planning baseline, not proof of historical completion dates. Source: Grad-tutriol/Project DocumentationWith Info-Graph.pdf, page 1.
 
 | Phase | Planned start | Planned finish | Lead / support | Milestone |
 |---|---|---|---|---|
@@ -19,9 +19,9 @@ Visual timeline: diagrams/gantt.svg and gantt.mmd. The original proposal's four-
 | Ahmed Harby | Project Team Leader & Data Engineering Lead | Provenance, coordination, official upload |
 | Abdelrahman Emad-Eldien | Data Preparation & Preprocessing Engineer | Data audit/cleaning review |
 | Sama Ahmed | EDA & Machine Learning Engineer | Analysis/model review |
-| Basmala | ML Evaluation & Modeling Engineer | Target/feature validity, evaluation |
+| Basmala Eid | ML Evaluation & Modeling Engineer | Target/feature validity, evaluation |
 | Ziad Medhat | UI/UX, Dashboard & Presentation Lead | App, UX/wireframes, manual, demo, presentation, infographic |
-| Mahdy Diab | System Analysis, QA Testing & Documentation Lead | SRS/design, dictionary, plan, QA, defect log, docs/checklist |
+| Mahdy Adel | System Analysis, QA Testing & Documentation Lead | SRS/design, dictionary, plan, QA, defect log, docs/checklist |
 
 These are assigned roles. Generated deliverables require each owner's review; they do not establish personal authorship or approval.
 
@@ -30,8 +30,8 @@ These are assigned roles. Generated deliverables require each owner's review; th
 | Risk | Mitigation | Owner |
 |---|---|---|
 | Unknown source/target | Obtain URL/license/calculation; limit claims to supplied index | Ahmed / ML owners |
-| Conditional predictors unavailable before incident | Label assumptions; review prospective feature set | Sama / Basmala |
+| Conditional predictors unavailable before incident | Label assumptions; review prospective feature set | Sama / Basmala Eid |
 | Artifact/runtime mismatch | Pin tested versions; schema checks and reproduction | Ziad / Mahdy |
 | Incomplete package | Allowlisted ZIP and manifest | Mahdy / Ahmed |
-| Overstated evaluation | State random split/selection reuse; independent evaluation later | Basmala |
+| Overstated evaluation | State random split/selection reuse; independent evaluation later | Basmala Eid |
 | External acceptance absent | Explicit pending sign-offs | Ahmed / lecturer |

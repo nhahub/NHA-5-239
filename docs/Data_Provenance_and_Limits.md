@@ -1,6 +1,6 @@
 # Dataset provenance and model limits
 
-Review owners: Ahmed Harby, Sama Ahmed and Basmala. This record identifies evidence still needed; it does not invent provenance.
+Review owners: Ahmed Harby, Sama Ahmed and Basmala Eid. This record identifies evidence still needed; it does not invent provenance.
 
 | Field | Current evidence |
 |---|---|

@@ -1,6 +1,6 @@
 # Smart City Road Risk Studio - technical documentation
 
-DEPI, AI & Data Science. Team: Ahmed Harby, Abdelrahman Emad-Eldien, Sama Ahmed, Basmala, Ziad Medhat and Mahdy Diab.
+DEPI, AI & Data Science. Team: Ahmed Harby, Abdelrahman Emad-Eldien, Sama Ahmed, Basmala Eid, Ziad Medhat and Mahdy Adel.
 
 Ziad: UI/UX, Dashboard & Presentation Lead. Mahdy: System Analysis, QA Testing & Documentation Lead.
 

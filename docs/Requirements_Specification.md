@@ -1,6 +1,6 @@
 # Software requirements specification
 
-Owner: Mahdy Diab. Baseline: local research prototype.
+Owner: Mahdy Adel. Baseline: local research prototype.
 
 ## Stakeholders and use cases
 

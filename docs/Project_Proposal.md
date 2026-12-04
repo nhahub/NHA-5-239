@@ -46,9 +46,9 @@ The workflow is divided into three core stages:
 | **Ahmed Harby** | **Project Team Leader & Data Engineering Lead** | Dataset research & acquisition (`roads_dataset.csv`), Data Quality Audit (leakage & redundancy detection), cleaning pipeline (`clean.ipynb`), and DEPI coordination / GitHub delivery. |
 | **Abdelrahman Emad-Eldien** | **Data Preparation & Preprocessing Engineer** | Missing-value & duplicate verification, IQR outlier auditing, date/time consistency checks, and generating `roads_dataset_cleaned.csv`. |
 | **Sama Ahmed** | **EDA & Machine Learning Engineer** | Exploratory Data Analysis visualizations, feature encoding (`pd.get_dummies`), and training/tuning tree-based models (`RandomForestRegressor`, `GradientBoostingRegressor`). |
-| **Basmala** | **ML Evaluation & Modeling Engineer** | Leakage prevention (`accident_severity` exclusion), linear/regularized modeling (`Ridge`, `LinearRegression`), metric benchmarking (`R²`, `MAE`, `RMSE`), feature importance, and saving `models/risk_model.joblib`. |
+| **Basmala Eid** | **ML Evaluation & Modeling Engineer** | Leakage prevention (`accident_severity` exclusion), linear/regularized modeling (`Ridge`, `LinearRegression`), metric benchmarking (`R²`, `MAE`, `RMSE`), feature importance, and saving `models/risk_model.joblib`. |
 | **Ziad Medhat** | **UI/UX, Dashboard & Presentation Lead** | Building the Streamlit prediction UI (`app.py`), UI/UX wireframes, User Manual, Final Presentation (`PPT/PDF`), and the 16:9 DEPI Executive Infographic. |
-| **Mahdy Diab** | **System Analysis, QA Testing & Documentation Lead** | Project Proposal, Requirements Gathering (`Stakeholders`, `User Stories`, `SRS`), System Diagrams (`Architecture`, `DFD`, `Use Case`, `Schema`), `Test Plan & Bug Reports`, and `README.md`. |
+| **Mahdy Adel** | **System Analysis, QA Testing & Documentation Lead** | Project Proposal, Requirements Gathering (`Stakeholders`, `User Stories`, `SRS`), System Diagrams (`Architecture`, `DFD`, `Use Case`, `Schema`), `Test Plan & Bug Reports`, and `README.md`. |
 
 ---
 
@@ -56,28 +56,28 @@ The workflow is divided into three core stages:
 
 ### Week 1: Planning, Requirements & Data Discovery
 - **Ahmed Harby & Abdelrahman Emad-Eldien:** Acquire `roads_dataset.csv`, run initial schema/null/duplicate audit, and identify redundant & leakage columns.
-- **Sama Ahmed & Basmala:** Research regression baselines for road risk scoring and define evaluation KPIs (`R²`, `MAE`, `RMSE`).
-- **Mahdy Diab:** Draft Project Proposal, Stakeholder Analysis, User Stories, and Functional/Non-Functional Requirements.
+- **Sama Ahmed & Basmala Eid:** Research regression baselines for road risk scoring and define evaluation KPIs (`R²`, `MAE`, `RMSE`).
+- **Mahdy Adel:** Draft Project Proposal, Stakeholder Analysis, User Stories, and Functional/Non-Functional Requirements.
 - **Ziad Medhat:** Sketch UI/UX wireframes for the risk prediction interface.
 - **Deliverables:** Approved Project Proposal, Data Audit Summary, Requirements Specification.
 
 ### Week 2: Data Cleaning & Exploratory Data Analysis
 - **Ahmed Harby & Abdelrahman Emad-Eldien:** Implement `clean.ipynb`, remove `festival` (99.42% NaN), `casualties`, `accident_id`, `time`, `city`, `state`, `latitude`, `longitude`, fix binary IQR check, and export `roads_dataset_cleaned.csv`.
-- **Sama Ahmed & Basmala:** Build EDA visualizations (`weather`, `visibility`, `traffic_density`, `is_peak_hour` vs. `risk_score`) and decompose `date` into `month` and `day`.
-- **Mahdy Diab:** Draw System Architecture, Context/Level-1 DFD, Use Case Diagram, and Data Schema.
+- **Sama Ahmed & Basmala Eid:** Build EDA visualizations (`weather`, `visibility`, `traffic_density`, `is_peak_hour` vs. `risk_score`) and decompose `date` into `month` and `day`.
+- **Mahdy Adel:** Draw System Architecture, Context/Level-1 DFD, Use Case Diagram, and Data Schema.
 - **Ziad Medhat:** Prepare presentation structure and visual style aligned with DEPI guidelines.
 - **Deliverables:** `clean.ipynb`, `roads_dataset_cleaned.csv`, EDA Charts, System Design Diagrams.
 
 ### Week 3: Machine Learning Modeling & Evaluation
-- **Sama Ahmed & Basmala:** Train and compare `RandomForestRegressor`, `GradientBoostingRegressor`, `Ridge`, and `LinearRegression` in `code.ipynb`; verify zero data leakage; export `models/risk_model.joblib`.
+- **Sama Ahmed & Basmala Eid:** Train and compare `RandomForestRegressor`, `GradientBoostingRegressor`, `Ridge`, and `LinearRegression` in `code.ipynb`; verify zero data leakage; export `models/risk_model.joblib`.
 - **Ziad Medhat:** Connect `models/risk_model.joblib` to Streamlit UI for real-time prediction.
-- **Mahdy Diab:** Execute `Test Cases` across data pipeline and model outputs; log resolved issues in `Bug Reports`.
+- **Mahdy Adel:** Execute `Test Cases` across data pipeline and model outputs; log resolved issues in `Bug Reports`.
 - **Ahmed Harby & Abdelrahman Emad-Eldien:** Review model feature importance (`visibility_low`, `is_peak_hour`, `traffic_density`) against domain findings.
 - **Deliverables:** `code.ipynb`, `models/risk_model.joblib`, Model Comparison Report, QA Test Log.
 
 ### Week 4: Integration, Documentation & Final Defense
 - **All Members:** End-to-end verification, defense rehearsal, and role-based Q&A preparation.
-- **Mahdy Diab:** Finalize `Project_Documentation.pdf`, `README.md`, and verify GitHub repository structure.
+- **Mahdy Adel:** Finalize `Project_Documentation.pdf`, `README.md`, and verify GitHub repository structure.
 - **Ziad Medhat:** Finalize `Final_Presentation.pptx` and the 16:9 `Project_Infographic.png`.
 - **Ahmed Harby (Team Leader):** Final review and submission to the Skills Dynamix GitHub Organization Repository.
 - **Deliverables:** Complete GitHub Repository, Technical Documentation & User Manual, Final Presentation, DEPI Infographic.

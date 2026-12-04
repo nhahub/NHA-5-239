@@ -1,6 +1,6 @@
 # Test plan and requirement traceability
 
-Owner: Mahdy Diab. Evidence: QA_Report.md, outputs/qa_test_run.log, outputs/evaluation_evidence.json and outputs/browser_verification.json.
+Owner: Mahdy Adel. Evidence: QA_Report.md, outputs/qa_test_run.log, outputs/evaluation_evidence.json and outputs/browser_verification.json.
 
 ## Strategy
 
