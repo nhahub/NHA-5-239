@@ -1,154 +1,82 @@
-# Project Documentation — Smart City Road Accident Risk Intelligence System
+# Smart City Road Risk Studio - technical documentation
 
-**Initiative:** Digital Egypt Pioneers Initiative (DEPI)  
-**Project Folder:** `Final_Project`  
-**Team Members:** Ahmed Harby (Team Leader), Abdelrahman Emad-Eldien, Sama Ahmed, Basmala, Ziad Medhat, Mahdy Diab  
+DEPI, AI & Data Science. Team: Ahmed Harby, Abdelrahman Emad-Eldien, Sama Ahmed, Basmala, Ziad Medhat and Mahdy Diab.
 
----
+Ziad: UI/UX, Dashboard & Presentation Lead. Mahdy: System Analysis, QA Testing & Documentation Lead.
 
-## 1. Project Planning & Management
+## 1. Overview and verified scope
 
-### 1.1 Project Overview & Objectives
-The **Smart City Road Accident Risk Intelligence System** predicts road accident risk scores (`0.00`–`1.00`) using environmental, temporal, and traffic-condition features. Unlike naive post-accident models that leak outcome data (`casualties`, `accident_severity`), this system strictly uses **pre-accident** inputs so it can serve as a proactive decision-support tool.
+The local application explores supplied accident records and estimates their risk index for conditional scenarios. It combines a historical dashboard, validated form, saved Ridge model, model comparison and downloads.
 
-### 1.2 Key Performance Indicators (KPIs)
-| Category | Metric | Target | Achieved |
-| :--- | :--- | :--- | :--- |
-| **Data Quality** | Missing Values / Duplicates in Clean Dataset | `0` nulls, `0` duplicates | `0` nulls, `0` duplicates (`20,000 × 16`) |
-| **Model Accuracy** | Test Coefficient of Determination ($R^2$) | $\ge 0.85$ | **`0.8898`** (Ridge / Linear Regression) |
-| **Model Error** | Mean Absolute Error (MAE) / RMSE | $\le 0.06$ / $\le 0.08$ | **`0.0514`** MAE / **`0.0715`** RMSE |
-| **Generalization** | Train-Test $R^2$ Gap (Overfitting Control) | $< 0.05$ | **`0.0027`** (Ridge: `0.8925` vs `0.8898`) |
+The index is not calibrated accident probability. The data source/license and risk_score generation rule require confirmation. Cause and vehicles involved are assumptions whose prospective availability is not established. The original proposal describes intended pre-accident/leakage-free behavior; this document defines the verified research-prototype boundary.
 
-### 1.3 Risk Assessment & Mitigation Plan
-| Risk | Impact | Mitigation Strategy |
-| :--- | :--- | :--- |
-| **Data Leakage** (`casualties`, `accident_severity`) | Inflated offline metrics unusable in real-time prediction | Explicitly dropped `casualties` in `clean.ipynb` and excluded `accident_severity` from `X` in `code.ipynb`. |
-| **Sparse Column Noise** (`festival` 99.42% NaN) | High-dimensional sparse dummies with negligible gain | Audited impact (`ΔR² = 0.0017`) and dropped `festival` cleanly. |
-| **Overfitting on City/GPS Coordinates** | Model memorizes 8 Indian cities instead of road conditions | Dropped `city`, `state`, `latitude`, `longitude` before modeling so predictions generalize to any road. |
-| **Misleading IQR Outliers on Binary Flags** | Binary `0/1` flags (`is_peak_hour`) flagged as 4,948 outliers | Excluded binary flags (`is_weekend`, `traffic_signal`, `is_peak_hour`) from IQR checks. |
+## 2. Planning, roles and KPIs
 
----
+README.md and Project_Plan.md retain the six agreed roles. The planning baseline, risk allocation and Gantt follow the dates in the supplied DEPI schedule. The plan is reconstructed, not proof of historical completion dates. Generated files do not establish individual authorship, lecturer approval or repository submission.
 
-## 2. Literature Review & Domain Insights
-Traditional road-safety reporting is **reactive**—analyzing accidents only after casualties occur. Modern Smart City platforms apply supervised Machine Learning on historical traffic, weather, and temporal logs to estimate **pre-accident risk** in real time.
+Success measures: no nulls/duplicates in the clean table; reproducible model metrics; inference matching the 27-feature schema; a functioning UI with recovery states; warm model-only prediction p95 <100 ms locally. QA_Report.md records measurements. Role_Deliverables.md maps Ziad/Mahdy tasks to files.
 
-### Suggested Improvements (Future Enhancements)
-1. **Live Weather & Traffic APIs:** Replace manual inputs with real-time OpenWeather and traffic-sensor feeds.
-2. **Geospatial Blackspot Clustering:** Integrate real road-network GIS data (beyond synthetic city bounding boxes) to map physical blackspots.
-3. **Computer Vision Integration:** Connect roadside camera feeds to automatically infer `visibility` and `traffic_density`.
+## 3. Lecturer review and domain context
 
----
+Lecturer feedback, approval and grading rubric are pending external inputs. No marks or approvals are fabricated. Suggested improvements: confirm provenance/target definition, review prospective predictor availability, use independent temporal/geographic evaluation, then consider live integration.
 
-## 3. Requirements Gathering
+This is an educational regression/dashboard prototype. Dataset associations do not establish causal road-safety findings. Engineering references below support the evaluation/testing/persistence workflow; no unsupported scientific literature claim is used to justify the system.
 
-### 3.1 Stakeholder Analysis
-- **Traffic & City Planners:** Need aggregate risk patterns by weather, visibility, and peak hours to optimize signals and patrols.
-- **Commuters & Fleet Operators:** Need an instant risk score before starting a trip under given road/weather conditions.
-- **DEPI Evaluators / Technical Reviewers:** Require reproducible code, clean documentation, and clear team accountability.
+## 4. Requirements and use cases
 
-### 3.2 User Stories
-- *As a city traffic analyst*, I want to see how fog, rain, and peak hours affect accident risk so I can prioritize safety interventions.
-- *As a road user*, I want to input current weather, visibility, road type, and time of day to get an immediate risk score (`0`–`100%`).
-- *As a data scientist*, I want a clean, leakage-free dataset and reproducible notebook pipeline so model metrics are trustworthy.
+Requirements_Specification.md defines stakeholders, FR-01 to FR-11, NFR-01 to NFR-06 and four use cases. Analyst flow: filters, aggregates, matching CSV. Scenario flow: valid conditions/date, derived flags, encoding, Ridge, bounded index, JSON. Reviewer flow: model/data limits. Maintainer flow: isolated notebook reproduction.
 
-### 3.3 Functional & Non-Functional Requirements
-- **Functional:** Load and audit raw CSV; clean and export `roads_dataset_cleaned.csv`; generate EDA plots; train and compare 4 regression models; serialize best model (`models/risk_model.joblib`); serve interactive risk predictions via UI.
-- **Non-Functional:** Reproducible execution (`random_state=42`); fast inference (`< 100 ms` per prediction); zero data leakage; clean modular notebooks.
+No account service, SQL database, web API, live feeds, map or production alerting is implemented. The alternative unexecuted severity notebook is outside this application's verified flow.
 
----
+## 5. Architecture and system design
 
-## 4. System Analysis & Design
+Streamlit in app.py handles UI/session state. road_risk.py resolves paths, validates artifacts/inputs, filters records, encodes the trained schema and performs inference. Original notebooks remain the training workflow; scripts separately produce evidence and delivery documents.
 
-### 4.1 Problem Statement
-Road accidents cause severe human and economic losses, yet authorities often lack proactive tools that quantify how **weather, visibility, traffic density, and peak-hour timing** combine to elevate road risk before an incident occurs.
+The saved bundle contains only model and feature_columns. Category options come from validated data, model name from estimator type, metrics from outputs/model_comparison.csv. This repairs the original metadata mismatch without changing model weights or the bundle format.
 
-### 4.2 Software Architecture
-```
-[roads_dataset.csv (20,000 × 24)]
-        │
-        ▼
-[1. Data Cleaning Pipeline — clean.ipynb]
-   • Drop festival (99.42% NaN), casualties (leakage), accident_id, time, city, state, lat/lon
-   • Verify 0 duplicates & IQR on continuous numeric features
-        │
-        ▼
-[roads_dataset_cleaned.csv (20,000 × 16)]
-        │
-        ▼
-[2. EDA & ML Pipeline — code.ipynb]
-   • Date decomposition (month, day) + One-Hot Encoding (drop_first=True)
-   • Exclude accident_severity (leakage) from X
-   • Train & Compare: Ridge, LinearRegression, GradientBoosting, RandomForest
-        │
-        ▼
-[models/risk_model.joblib] ──▶ [3. Streamlit Prediction UI] ──▶ [Risk Score + Level]
-```
+System_Design.md and diagrams/ contain Architecture, Use Case, context/level-1 DFD, Sequence, Activity, State, logical class/module, Component, Deployment and tabular data model views. Mermaid sources are editable; SVGs provide portable views. Logical entities are distinguished from actual Python classes.
 
-### 4.3 Data Flow Diagram (DFD — Level 0 / Level 1)
-1. **External Entity (Data Source):** `roads_dataset.csv` provides raw accident records.
-2. **Process 1.0 (Audit & Clean):** `clean.ipynb` validates types, removes leakage/redundant columns, and writes `roads_dataset_cleaned.csv`.
-3. **Process 2.0 (Feature Engineering & Training):** `code.ipynb` extracts `month`/`day`, encodes categoricals, splits `80/20` train/test, trains 4 models, and saves `models/risk_model.joblib`.
-4. **Process 3.0 (Inference):** User inputs road/weather conditions → Model outputs predicted `risk_score`.
+There is no relational database or persistent prediction log. Data modeling therefore describes CSV records, derived vectors, the model artifact and transient session results. SQL ERD/physical schema and HTTP endpoint documentation are not applicable and are not fabricated.
 
-### 4.4 Data Schema (`roads_dataset_cleaned.csv` — 16 Columns)
-| Column | Type | Role | Description |
-| :--- | :--- | :--- | :--- |
-| `date` | `str` (`dd-mm-yyyy`) | Engineered → `month`, `day` | Accident date (`2022-01-01` to `2025-04-15`) |
-| `hour` | `int64` (`0–23`) | Feature | Hour of day |
-| `day_of_week` | `str` | Feature (One-Hot) | Monday–Sunday |
-| `is_weekend` | `int64` (`0/1`) | Feature | Weekend flag |
-| `road_type` | `str` | Feature (One-Hot) | `urban`, `rural`, `highway` |
-| `lanes` | `int64` (`1–6`) | Feature | Number of road lanes |
-| `traffic_signal` | `int64` (`0/1`) | Feature | Signal presence |
-| `weather` | `str` | Feature (One-Hot) | `clear`, `rain`, `fog` |
-| `visibility` | `str` | Feature (One-Hot) | `low`, `medium`, `high` |
-| `temperature` | `int64` (`15–40`) | Feature | Ambient temperature (°C) |
-| `traffic_density` | `str` | Feature (One-Hot) | `low`, `medium`, `high` |
-| `cause` | `str` | Feature (One-Hot) | `distraction`, `overspeeding`, `weather`, `drunk driving`, `poor road` |
-| `vehicles_involved` | `int64` (`1–5`) | Feature | Vehicles involved |
-| `is_peak_hour` | `int64` (`0/1`) | Feature | Peak-hour flag (`8–10`, `17–19`) |
-| `accident_severity` | `str` | Excluded from `X` | `minor`, `major`, `fatal` (EDA only; excluded to prevent leakage) |
-| **`risk_score`** | **`float64` (`0.10–1.00`)** | **Target (`y`)** | **Predicted road risk score** |
+## 6. Data contract
 
----
+Raw data is 20,000 x 24. Cleaning drops festival, casualties, identifiers, raw time and location columns to yield 20,000 x 16. Data_Dictionary.csv defines columns/ranges. Removing location columns does not establish geographic generalization.
 
-## 5. Technical Documentation (Model Results)
+Training derives month/day from date, excludes risk_score and accident_severity from predictors, encodes categorical features using drop_first=True and makes an 80/20 random split, seed 42. Inference encodes selected categories then reindexes to the saved 27-column schema. Full-record and single-row equivalence checks confirm compatibility. One date input derives consistent day/weekend flags; peak hours are 08-10 and 17-19. Numeric sliders match observed ranges.
 
-Trained on `16,000` rows and evaluated on `4,000` held-out test rows (`test_size=0.2, random_state=42`):
+Source origin/license, synthetic-versus-observed status and target construction are unverified. Cause and vehicles_involved are conditional inputs. The supplied data is an accident-record dataset; no calibrated accident-occurrence probability is established.
 
-| Model | Train $R^2$ | Test $R^2$ | MAE | RMSE | Notes |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **Ridge Regression (`alpha=1.0`)** | **0.8925** | **0.8898** | **0.0514** | **0.0715** | Best generalization; zero overfitting |
-| **Linear Regression** | 0.8925 | 0.8898 | 0.0514 | 0.0715 | Matches Ridge on encoded features |
-| **Gradient Boosting Regressor** | 0.8939 | 0.8894 | 0.0514 | 0.0717 | Strong non-linear ensemble |
-| **Random Forest (`max_depth=12, min_samples_leaf=5`)** | 0.9267 | 0.8859 | 0.0525 | 0.0728 | Tuned from untuned Train $R^2=0.9836$ |
+## 7. Evaluation
 
-**Top Feature Importances (Random Forest):** `visibility_low` (`0.4839`), `is_peak_hour` (`0.1827`), `traffic_density_medium` (`0.1209`), `traffic_density_low` (`0.0512`).
+Ridge Test R2 = 0.8898, MAE = 0.0514, RMSE = 0.0715. Original training also compares Linear Regression, Gradient Boosting and tuned Random Forest; exact measurements are exported to outputs/model_comparison.csv.
 
----
+The test split was used for model comparison/selection. Results describe development evaluation, not an untouched final test. A small train/test R2 gap is observed, but zero overfitting and prospective/geographic validity are not proved. No probability calibration is performed.
 
-## 6. Testing & Quality Assurance
+## 8. UI and operation
 
-### 6.1 Test Cases
-| Test ID | Scope | Test Scenario | Expected Outcome | Status |
-| :--- | :--- | :--- | :--- | :---: |
-| **TC-01** | Data Cleaning | Run `clean.ipynb` end-to-end on `roads_dataset.csv` | Outputs `roads_dataset_cleaned.csv` with `(20000, 16)`, `0` nulls, `0` duplicates | **Pass** |
-| **TC-02** | Outlier Audit | Run IQR check on numeric columns excluding binary flags | `0` false-positive outliers on `is_peak_hour` | **Pass** |
-| **TC-03** | Leakage Guard | Verify `accident_severity` & `casualties` are absent from `X.columns` | Neither column present in `X` | **Pass** |
-| **TC-04** | Model Training | Run `code.ipynb` end-to-end | All 4 models fit cleanly; Test $R^2 \approx 0.89$ | **Pass** |
-| **TC-05** | Serialization | Load `models/risk_model.joblib` and predict on sample input | Returns float score in `[0.0, 1.0]` | **Pass** |
+Overview provides weather/road/date filters, four aggregate metrics, three charts, tables and CSV export. Scenario lab groups validated inputs and preserves the last submitted result. Bands are display rules: Low <0.35, Medium 0.35 to <0.65, High >=0.65. JSON includes submitted date, inputs and score.
 
-### 6.2 Bug Reports (Identified & Resolved)
-| Bug ID | Issue Description | Root Cause | Resolution |
-| :--- | :--- | :--- | :--- |
-| **BUG-01** | `clean.ipynb` reported `4,948` outliers in `is_peak_hour` | IQR applied to binary `0/1` flag (`Q1=Q3=0`) | Excluded `is_weekend`, `traffic_signal`, `is_peak_hour` from IQR check |
-| **BUG-02** | `NameError: name 'df_encoded' is not defined` in `code.ipynb` | Leftover cells referencing deleted `df_encoded` variable | Removed redundant Cells 14–15; unified pipeline starting at clean `X, y` split |
-| **BUG-03** | Potential Data Leakage from `accident_severity` & `casualties` | Post-accident outcomes correlated with `risk_score` | Dropped `casualties` in `clean.ipynb` and excluded `accident_severity` from `X` in `code.ipynb` |
+Model & data explains evaluation and limits. Project guide explains navigation. UI_UX_Guide.md covers tokens, wireframes, focus/loading/empty/error states and accessibility considerations. User_Manual.md gives installation, usage, recovery and demo steps.
 
----
+## 9. QA and defect handling
 
-## 7. User Manual
-1. **Install dependencies:** `pip install pandas numpy scikit-learn matplotlib seaborn joblib streamlit`
-2. **Run Data Cleaning (optional if CSV already exists):** Open `clean.ipynb` and click **Run All** to generate `roads_dataset_cleaned.csv`.
-3. **Run Modeling & Export:** Open `code.ipynb` and click **Run All** to generate EDA plots, evaluation metrics, and `models/risk_model.joblib`.
-4. **Launch Prediction App (if `app.py` is present):** Run `streamlit run app.py`, select weather, visibility, traffic density, road type, and time, then click **Predict Road Risk Score**.
+Test_Plan.md maps automated, integration, browser and human UAT cases to requirements. Tests cover contracts, bundle compatibility, encoding, invalid input, dates, filters, bands, UI render/reset/submit and startup recovery. The evaluation script runs original notebooks in a temporary folder and verifies outputs without replacing source artifacts.
+
+QA_Report.md links actual results and measurements. Bug_Reports.md explains the metadata crash, contradictory date controls, probability wording, absent launch instructions and stale archive. Human acceptance, screen-reader review and lecturer sign-off remain pending; they are not counted as automated passes.
+
+## 10. Local deployment and security
+
+Follow README.md with pinned requirements. Reviewed environment: Windows, Python 3.15.2, scikit-learn 1.9.1. Artifact paths use the source directory; a caller's working directory cannot silently choose a different model. Run from root for theme settings.
+
+Only the trusted included joblib is loaded; serialized model uploads are unsupported. No credentials or external services are required. Public hosting, authentication, HTTPS/reverse proxy, multi-user performance and CI/CD are not implemented. The Deployment diagram shows the current local browser/Python/files topology. Future public hosting requires its own decision and checks.
+
+## 11. Delivery and handover
+
+The package includes requirements/design/QA/manual, updated presentation, infographic and demo script. Release_Checklist.md records local completion and pending provenance/UAT/lecturer/upload actions. Optional video is not required by the reference. The old RAR and alternative severity experiment are excluded from the verified ZIP. Proposed branch/review workflow is documented without inventing commit or CI history.
+
+## 12. Sources
+
+- Scikit-learn, Common pitfalls: https://scikit-learn.org/stable/common_pitfalls.html
+- Scikit-learn, Model persistence: https://scikit-learn.org/stable/model_persistence.html
+- Streamlit, AppTest: https://docs.streamlit.io/develop/api-reference/app-testing/st.testing.v1.apptest
+- Local DEPI: Grad-tutriol/Project DocumentationWith Info-Graph.pdf, R5- Projects_Instructions_Final - For Trainees .pdf and Info Graphic Template Guide.pdf.

@@ -1,61 +1,60 @@
-# 🚦 Smart City — Road Accident Risk Intelligence System
+# Road Risk Studio - Smart City Graduation Project
 
-A Machine Learning & Data Analytics project built for the **Digital Egypt Pioneers Initiative (DEPI)** to analyze road accident patterns and predict pre-accident **Road Risk Scores (`0.00` – `1.00`)** using weather, visibility, traffic density, and temporal features.
+DEPI, AI & Data Science. A local Streamlit dashboard for 20,000 historical accident records and conditional road-risk scenarios.
 
----
+The model estimates the supplied risk_score, not accident probability. Data provenance and target generation need confirmation. Cause and vehicles_involved are scenario assumptions; their pre-accident availability is not established.
 
-## 📁 Project Structure
+## Run locally
 
-```text
-Final_Project/
-├── clean.ipynb                  # Data audit, cleaning, and feature selection
-├── code.ipynb                   # EDA, model training, evaluation, and model export
-├── roads_dataset.csv            # Raw dataset (20,000 rows × 24 columns)
-├── roads_dataset_cleaned.csv    # Cleaned dataset (20,000 rows × 16 columns)
-├── models/
-│   └── risk_model.joblib        # Serialized best model (Ridge Regression) + feature schema
-└── docs/
-    ├── Project_Proposal.md      # DEPI Project Proposal & 4-week team plan
-    └── Project_Documentation.md # Full SRS, Architecture, DFD, QA Test Cases & User Manual
+The delivered environment was tested on Windows with Python 3.15.2 and scikit-learn 1.9.1. Exact package versions are pinned in requirements.txt; other environments need compatibility checks.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
----
+Open the printed local URL, normally http://localhost:8501. Run from the project directory for the theme. No credentials or external services are needed. Overview filters records and exports CSV; Scenario lab submits conditions and exports JSON; Model & data explains metrics and limits.
 
-## 📊 Key Results (from `code.ipynb`)
+## Verify and reproduce
 
-| Model | Train $R^2$ | Test $R^2$ | MAE | RMSE |
-| :--- | :---: | :---: | :---: | :---: |
-| **Ridge Regression** | **0.8925** | **0.8898** | **0.0514** | **0.0715** |
-| **Linear Regression** | 0.8925 | 0.8898 | 0.0514 | 0.0715 |
-| **Gradient Boosting** | 0.8939 | 0.8894 | 0.0514 | 0.0717 |
-| **Random Forest (Tuned)** | 0.9267 | 0.8859 | 0.0525 | 0.0728 |
-
----
-
-## ⚙️ System Requirements & Installation
-
-- Python 3.10+
-- Install required packages:
-```bash
-pip install pandas numpy scikit-learn matplotlib seaborn joblib
+```powershell
+python -m unittest discover -s tests -v
+python scripts/evaluate_project.py
 ```
 
----
+Evaluation runs the original 20 cleaning and 26 modeling code cells in a temporary directory, checks the reproduced CSV, all-record feature encoding and saved Ridge predictions, then exports measured metrics/charts. It does not overwrite original data, notebooks or trained weights. To deliberately retrain/export, run all cells in clean.ipynb followed by code.ipynb from the project directory using Jupyter.
 
-## 🚀 Execution Guide
+| Model | Train R2 | Test R2 | MAE | RMSE |
+|---|---:|---:|---:|---:|
+| Ridge Regression | 0.8925 | 0.8898 | 0.0514 | 0.0715 |
+| Linear Regression | 0.8925 | 0.8898 | 0.0514 | 0.0715 |
+| Gradient Boosting | 0.8939 | 0.8894 | 0.0514 | 0.0717 |
+| Random Forest (tuned) | 0.9267 | 0.8859 | 0.0525 | 0.0728 |
 
-1. **Data Cleaning:**
-   Open `clean.ipynb` and run all cells to audit `roads_dataset.csv` and produce `roads_dataset_cleaned.csv`.
-2. **EDA & Model Training:**
-   Open `code.ipynb` and run all cells to generate visualizations, compare the 4 regression models, and save `models/risk_model.joblib`.
+Development evaluation: random 80/20 split, seed 42, also used for model selection. This does not establish future-date/new-city performance. Display bands: Low <0.35, Medium 0.35 to <0.65, High >=0.65.
 
----
+## Project map
 
-## 👥 Team Members (DEPI)
+- app.py / road_risk.py / .streamlit: UI, artifact validation, filtering/inference and theme.
+- clean.ipynb / code.ipynb: original cleaning, EDA, modeling/export.
+- roads_dataset.csv / roads_dataset_cleaned.csv: raw and cleaned data.
+- models/risk_model.joblib: trusted Ridge estimator and 27-feature schema.
+- docs/: proposal, requirements, design/UML/DFD, dictionary, plan, UX, tests, QA, manual and release checklist.
+- tests/ / scripts/: behavioral QA, reproducibility, document/diagram builders and packaging.
+- presentation/: PDF/editable slides, infographic and speaker/demo script.
+- outputs/: measured metrics, notebook evidence, logs and chart data.
 
-- **Ahmed (أحمد)** — Project Team Leader & Data Engineering Lead
-- **Abdelrahman / Abdo (عبدالرحمن)** — Data Preparation & Preprocessing Engineer
-- **Sama (سما)** — EDA & Machine Learning Engineer
-- **Basmala (بسملة)** — ML Evaluation & Modeling Engineer
-- **Ziad (زياد)** — UI/UX, Dashboard & Presentation Lead
-- **Mahdy (مهدي)** — System Analysis, QA Testing & Documentation Lead
+The unexecuted Road_Safety_Intelligence_System.ipynb is an alternative severity experiment with different path/schema expectations; it is outside this verified app. Final_Project.rar is an older incomplete archive. Use the new ZIP from scripts/package_delivery.py.
+
+## Team
+
+- Ahmed Harby - Project Team Leader & Data Engineering Lead
+- Abdelrahman Emad-Eldien - Data Preparation & Preprocessing Engineer
+- Sama Ahmed - EDA & Machine Learning Engineer
+- Basmala - ML Evaluation & Modeling Engineer
+- Ziad Medhat - UI/UX, Dashboard & Presentation Lead
+- Mahdy Diab - System Analysis, QA Testing & Documentation Lead
+
+Start handover at docs/Role_Deliverables.md and docs/Release_Checklist.md. Human UAT, lecturer acceptance, data-provenance confirmation and official Skills Dynamix organization-repository upload remain explicit team steps. No public deployment or upload is implied by local QA.
