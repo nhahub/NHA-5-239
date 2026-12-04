@@ -84,9 +84,9 @@ To retrain and export the model, run [cleaning](clean.ipynb) followed by [modeli
 | **Ahmed Harby** | Project Team Leader & Data Engineering Lead |
 | **Abdelrahman Emad-Eldien** | Data Preparation & Preprocessing Engineer |
 | **Sama Ahmed** | EDA & Machine Learning Engineer |
-| **Basmala** | ML Evaluation & Modeling Engineer |
+| **Basmala Eid** | ML Evaluation & Modeling Engineer |
 | **Ziad Medhat** | UI/UX, Dashboard & Presentation Lead |
-| **Mahdy Diab** | System Analysis, QA Testing & Documentation Lead |
+| **Mahdy Adel** | System Analysis, QA Testing & Documentation Lead |
 
 ## Handover
 
