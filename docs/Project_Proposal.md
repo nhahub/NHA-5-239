@@ -81,3 +81,7 @@ The workflow is divided into three core stages:
 - **Ziad Medhat:** Finalize `Final_Presentation.pptx` and the 16:9 `Project_Infographic.png`.
 - **Ahmed Harby (Team Leader):** Final review and submission to the Skills Dynamix GitHub Organization Repository.
 - **Deliverables:** Complete GitHub Repository, Technical Documentation & User Manual, Final Presentation, DEPI Infographic.
+
+## Current delivery scope addendum
+
+The verified delivery is a local historical dashboard and conditional risk-index scorer. Original prospective/leakage-free statements above describe intended scope. Cause and vehicles involved remain assumptions; dataset origin and target generation are unverified. See Requirements_Specification.md, Data_Provenance_and_Limits.md and Release_Checklist.md for the achieved scope and pending sign-offs. The original DOCX is retained as the earlier proposal.
