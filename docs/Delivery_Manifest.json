@@ -570,8 +570,8 @@
     },
     {
       "path": "presentation/BUILD.md",
-      "bytes": 3751,
-      "sha256": "9bda6728bf698b5a7ad156e6bba0c8dd2a95be2d27f3b8ffceb9d736930d065a"
+      "bytes": 4391,
+      "sha256": "35f9bd62ffa35ef85138c12d41cc609a3d881ea1a773dee52d25f66f44ec6bf7"
     },
     {
       "path": "presentation/Defense_Script_AR.html",
@@ -620,13 +620,13 @@
     },
     {
       "path": "presentation/Technical_Appendix.pdf",
-      "bytes": 258290,
-      "sha256": "6ed6291f26296ea927e9f81dddb753c6150d1bdea000b5d9e58c8cba1adbfebf"
+      "bytes": 1899069,
+      "sha256": "c83183d4f90cd82628d4b8e59c69ae2bd65508703495bbc2ce96772cfebd5b24"
     },
     {
       "path": "presentation/Technical_Appendix.pptx",
-      "bytes": 215713,
-      "sha256": "875ce53e34d341bff14959585ca1805b1099063f7173cc035ea6dad705395102"
+      "bytes": 292787,
+      "sha256": "70b1ac60f7271868fa545483d2ec58e4d29d10453b3c6a65b1aad105a96dfe61"
     },
     {
       "path": "README.md",
@@ -707,6 +707,11 @@
       "path": "scripts/train_air_quality.py",
       "bytes": 3700,
       "sha256": "528f8d6b93dc45373888f1286f8bd36d4328a30df1f9822886277562d9629711"
+    },
+    {
+      "path": "scripts/update_appendix_air_quality.py",
+      "bytes": 15860,
+      "sha256": "3d0d273337d164309508091a45c63483e869da6ea97cfba2918bfc05ee3c2a76"
     },
     {
       "path": "scripts/update_infographic_air_quality.py",
